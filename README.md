@@ -1,6 +1,6 @@
 # Nested-Loop Algorithm Runtime Analysis
 
-AI-assisted reconstruction of C algorithms coursework; original course sources and timings were unavailable. Educational, local CPU-time measurement, not production benchmark.
+A small C experiment measuring how nested-loop work grows with input size. The program reports both operation counts and local CPU time so the theoretical growth can be compared with the measurements.
 
 ## Reproduce
 `cc -std=c11 -O2 -Wall -Wextra -Werror runtime.c -o runtime` then `./runtime`. Use `python -m unittest -v test_runtime` to rebuild with warnings as errors and verify the CSV output, exactly 100*n² operations, nonnegative timings and the operation-count ratio.
@@ -13,3 +13,6 @@ Portable clock() measures CPU time, not wall time. Results depend on compiler, p
 
 ## Engineering guide
 See [engineering and reproduction guide](ENGINEERING.md) for CI, container usage, and release gates.
+
+## Coursework provenance
+This is an AI-assisted reconstruction of the coursework concept. Original course source and timing records were unavailable.
