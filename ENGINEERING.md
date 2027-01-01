@@ -1,8 +1,8 @@
-# Engineering and reproduction guide
+# Reproducible timing protocol
 
-## Architecture
+## Design
 
-Input sizes → nested loops → operation counts → timing CSV.
+runtime.c runs 100 repetitions of nested n-by-n work with a volatile accumulator. benchmark_repeated.py compiles once, then summarizes three or more independent process measurements using median, min and max CPU time. Operation counts, not timings, establish exact quadratic growth.
 
 ## Reproduce
 
@@ -11,6 +11,7 @@ Use Python 3.12. All examples use educational data; no credentials or real perso
 ```sh
 
 python -m unittest -v test_runtime
+python benchmark_repeated.py
 cc -std=c11 -O2 -Wall -Wextra -Werror runtime.c -o /tmp/runtime
 /tmp/runtime
 ```
@@ -22,9 +23,12 @@ docker build -t portfolio-demo .
 docker run --rm portfolio-demo
 ```
 
-## Release gates
+## Evidence and boundaries
 
-- The workflow runs actual tests and builds the container; check Actions for run status. A checked-in workflow does not establish a passing result.
-- Review dependencies and scan for secrets before publishing.
-- Keep private until the repository owner approves public visibility.
-- This AI-assisted demo is not a production deployment or evidence of independent candidate implementation.
+Six local checks verify output, 25x operation growth, repeat count and timing summary ordering. benchmark_repeated.json contains seven measured samples per size summarized on the current local machine.
+
+## Next validation
+
+Repeat on a documented CPU/compiler and consider a monotonic wall-time clock separately.
+
+See [CI runs](https://github.com/varunburma01/algorithm-runtime-analysis/actions) for commit-specific test and container status.

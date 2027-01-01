@@ -13,4 +13,19 @@ class RuntimeTests(unittest.TestCase):
         for r in self.rows:self.assertEqual(int(r['operations']),100*int(r['n'])**2)
     def test_nonnegative(self):self.assertTrue(all(float(r['cpu_seconds'])>=0 for r in self.rows))
     def test_quadratic_ratio(self):self.assertEqual(int(self.rows[-1]['operations'])/int(self.rows[0]['operations']),25)
+
+class RepeatedBenchmarkTests(unittest.TestCase):
+    def test_invalid_repeat_count(self):
+        from benchmark_repeated import benchmark
+        with self.assertRaises(ValueError): benchmark(1)
+    def test_summary(self):
+        from benchmark_repeated import benchmark
+        rows=benchmark(3)
+        self.assertEqual(len(rows),5)
+        for row in rows:
+            self.assertEqual(row["repeats"],3)
+            self.assertEqual(row["operations"],100*row["n"]**2)
+            self.assertLessEqual(row["min_cpu_seconds"],row["median_cpu_seconds"])
+            self.assertLessEqual(row["median_cpu_seconds"],row["max_cpu_seconds"])
+
 if __name__=='__main__':unittest.main(verbosity=2)

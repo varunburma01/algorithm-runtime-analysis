@@ -1,0 +1,42 @@
+[
+  {
+    "n": 100,
+    "operations": 1000000,
+    "repeats": 7,
+    "median_cpu_seconds": 0.000444,
+    "min_cpu_seconds": 0.00029,
+    "max_cpu_seconds": 0.000753
+  },
+  {
+    "n": 200,
+    "operations": 4000000,
+    "repeats": 7,
+    "median_cpu_seconds": 0.001493,
+    "min_cpu_seconds": 0.001292,
+    "max_cpu_seconds": 0.002868
+  },
+  {
+    "n": 300,
+    "operations": 9000000,
+    "repeats": 7,
+    "median_cpu_seconds": 0.004429,
+    "min_cpu_seconds": 0.002669,
+    "max_cpu_seconds": 0.009752
+  },
+  {
+    "n": 400,
+    "operations": 16000000,
+    "repeats": 7,
+    "median_cpu_seconds": 0.008457,
+    "min_cpu_seconds": 0.005397,
+    "max_cpu_seconds": 0.016035
+  },
+  {
+    "n": 500,
+    "operations": 25000000,
+    "repeats": 7,
+    "median_cpu_seconds": 0.011463,
+    "min_cpu_seconds": 0.008446,
+    "max_cpu_seconds": 0.017372
+  }
+]

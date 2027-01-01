@@ -16,3 +16,6 @@ See [engineering and reproduction guide](ENGINEERING.md) for CI, container usage
 
 ## Coursework provenance
 This is an AI-assisted reconstruction of the coursework concept. Original course source and timing records were unavailable.
+
+### Repeated timing update
+Run `python benchmark_repeated.py` for seven process measurements per size and median/min/max CPU time. Six local tests passed. See `benchmark_repeated.json` for measured summaries; timing remains machine-specific.
