@@ -10,3 +10,6 @@ AI-assisted reconstruction of C algorithms coursework; original course sources a
 
 ## Limitations
 Portable clock() measures CPU time, not wall time. Results depend on compiler, platform, CPU and optimization; use repeated independent measurements for stronger conclusions. No original coursework timing is claimed.
+
+## Engineering guide
+See [engineering and reproduction guide](ENGINEERING.md) for CI, container usage, and release gates.
