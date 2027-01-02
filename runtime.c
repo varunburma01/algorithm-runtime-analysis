@@ -1,4 +1,4 @@
-/* AI-assisted portable reconstruction of coursework; no original timings claimed. */
+/* Portable coursework-inspired benchmark; no original timings claimed. See README.md for provenance. */
 #include <stdio.h>
 #include <time.h>
 #include <stdint.h>

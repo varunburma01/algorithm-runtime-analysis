@@ -19,3 +19,5 @@ This is an AI-assisted reconstruction of the coursework concept. Original course
 
 ### Repeated timing update
 Run `python benchmark_repeated.py` for seven process measurements per size and median/min/max CPU time. Six local tests passed. See `benchmark_repeated.json` for measured summaries; timing remains machine-specific.
+
+Personal reproduction and extension tasks: [contribution record](https://github.com/varunburma01/portfolio-project-roadmap/blob/main/CONTRIBUTIONS.md#algorithm-runtime).
